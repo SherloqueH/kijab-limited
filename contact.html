@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Kijab Limited</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0A1628; --navy-mid: #122040;
+      --gold: #C8962A; --gold-light: #E8B84B;
+      --cream: #F8F5EF; --white: #FFFFFF;
+      --gray: #6B7280; --light-gray: #F3F4F6;
+      --border: rgba(200,150,42,0.2);
+      --error: #DC2626; --success: #16A34A;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 72px; background: var(--navy); border-bottom: 2px solid var(--gold); }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-mark { width: 40px; height: 40px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: var(--navy); clip-path: polygon(0 0,100% 0,100% 75%,75% 100%,0 100%); }
+    .nav-logo-text { color: var(--white); font-weight: 800; font-size: 17px; }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-cta { background: var(--gold); color: var(--navy); padding: 10px 22px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--gold-light); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); }
+
+    .page-hero { padding: 140px 5% 80px; background: var(--navy); position: relative; overflow: hidden; }
+    .page-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(200,150,42,0.1) 0%, transparent 60%); }
+    .page-hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(200,150,42,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,150,42,0.04) 1px, transparent 1px); background-size: 60px 60px; }
+    .breadcrumb { position: relative; z-index: 2; font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 20px; font-weight: 600; }
+    .breadcrumb a { color: var(--gold); text-decoration: none; }
+    .page-hero-label { position: relative; z-index: 2; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .page-hero h1 { position: relative; z-index: 2; font-size: clamp(32px, 5vw, 60px); font-weight: 900; color: var(--white); line-height: 1.08; letter-spacing: -1px; max-width: 700px; }
+    .page-hero h1 span { color: var(--gold); }
+    .page-hero p { position: relative; z-index: 2; font-size: 16px; color: rgba(255,255,255,0.6); max-width: 560px; margin-top: 20px; line-height: 1.75; font-weight: 400; }
+
+    /* MAIN CONTACT LAYOUT */
+    .contact-section {
+      padding: 100px 5%;
+      display: grid; grid-template-columns: 1fr 1.6fr;
+      gap: 80px; align-items: start;
+    }
+
+    /* LEFT SIDEBAR */
+    .contact-sidebar {}
+    .sidebar-title { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 32px; letter-spacing: -0.3px; }
+
+    .contact-card {
+      background: var(--white); padding: 36px;
+      border-left: 4px solid var(--gold); margin-bottom: 2px;
+    }
+    .cc-label { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .cc-name { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .cc-phone { display: flex; align-items: center; gap: 10px; }
+    .cc-phone a { color: var(--navy); text-decoration: none; font-size: 15px; font-weight: 700; transition: color 0.2s; }
+    .cc-phone a:hover { color: var(--gold); }
+
+    .info-block { margin-top: 40px; }
+    .info-block h4 { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .info-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .info-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+    .info-text { font-size: 13px; color: var(--gray); line-height: 1.6; font-weight: 400; }
+    .info-text strong { color: var(--navy); font-weight: 700; }
+
+    /* FORM */
+    .form-container { background: var(--white); padding: 56px 52px; }
+    .form-title { font-size: 24px; font-weight: 900; color: var(--navy); margin-bottom: 8px; letter-spacing: -0.3px; }
+    .form-sub { font-size: 13px; color: var(--gray); margin-bottom: 40px; font-weight: 400; line-height: 1.6; }
+
+    .form-label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+    .form-group { margin-bottom: 24px; }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: 14px 16px;
+      border: 2px solid #E5E7EB; background: var(--cream);
+      font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--navy); font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+      outline: none; appearance: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold); background: var(--white);
+    }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C8962A' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 44px; }
+
+    /* SERVICE CHIPS */
+    .service-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 10px 18px; border: 2px solid #E5E7EB;
+      font-size: 12px; font-weight: 700; color: var(--gray);
+      cursor: pointer; transition: all 0.15s; user-select: none;
+      letter-spacing: 0.3px;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--navy); }
+    .chip.selected { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .submit-btn {
+      width: 100%; padding: 18px; background: var(--navy); color: var(--white);
+      border: none; font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; transition: all 0.2s; margin-top: 8px;
+    }
+    .submit-btn:hover { background: var(--gold); color: var(--navy); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* SUCCESS */
+    .success-message {
+      display: none; background: #F0FDF4; border: 2px solid #16A34A;
+      padding: 24px 28px; margin-top: 24px;
+    }
+    .success-message.show { display: flex; align-items: flex-start; gap: 16px; }
+    .success-icon { font-size: 24px; flex-shrink: 0; }
+    .success-title { font-size: 15px; font-weight: 800; color: #15803D; margin-bottom: 4px; }
+    .success-desc { font-size: 13px; color: #166534; font-weight: 400; }
+
+    /* ERROR */
+    .error-message {
+      display: none; background: #FEF2F2; border: 2px solid #DC2626;
+      padding: 16px 20px; margin-top: 16px;
+      font-size: 13px; color: #991B1B; font-weight: 500;
+    }
+    .error-message.show { display: block; }
+
+    footer { background: var(--navy); border-top: 2px solid var(--gold); padding: 60px 5% 32px; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+    .footer-brand p { color: rgba(255,255,255,0.5); font-size: 13px; line-height: 1.8; margin-top: 16px; font-weight: 400; }
+    .footer-col h4 { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .footer-col a, .footer-col p { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13px; margin-bottom: 10px; font-weight: 400; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 12px; }
+
+    @media(max-width:900px){
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .contact-section { grid-template-columns: 1fr; gap: 48px; }
+      .form-container { padding: 36px 28px; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">KL</div>
+    <span class="nav-logo-text">Kijab <span>Limited</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="vat-wht.html">VAT & WHT</a></li>
+    <li><a href="due-diligence.html">Due Diligence</a></li>
+    <li><a href="advisory.html">Tax Advisory</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="breadcrumb"><a href="index.html">Home</a> / Contact Us</div>
+  <div class="page-hero-label">Get in Touch</div>
+  <h1>Let's Talk <span>Tax.</span></h1>
+  <p>Tell us what you need, and we'll get back to you promptly. Select the service you're interested in and leave your details — we'll take it from there.</p>
+</section>
+
+<section class="contact-section">
+
+  <!-- SIDEBAR -->
+  <div class="contact-sidebar">
+    <div class="sidebar-title">Speak Directly With Our Team</div>
+
+    <div class="contact-card">
+      <div class="cc-label">Tax Advisor</div>
+      <div class="cc-name">Lucas Kitenge</div>
+      <div class="cc-phone">
+        <span>📞</span>
+        <a href="tel:+254719174417">+254 719 174 417</a>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <h4>Office Information</h4>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <div class="info-text"><strong>Nairobi, Kenya</strong><br>Serving clients across Kenya</div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">🕐</div>
+        <div class="info-text"><strong>Mon – Fri:</strong> 8:00 AM – 5:00 PM<br><strong>Sat:</strong> 9:00 AM – 1:00 PM</div>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">✉️</div>
+        <div class="info-text">Send us a message using the form<br>and we'll respond within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-container">
+    <div class="form-title">Send Us a Message</div>
+    <div class="form-sub">Choose the service you need and leave your contact details. Our team will reach out to you promptly.</div>
+
+    <div class="form-group">
+      <label class="form-label">I need help with <span style="color:var(--gold)">*</span></label>
+      <div class="service-chips" id="serviceChips">
+        <div class="chip" data-value="VAT & WHT Compliance">VAT & WHT Compliance</div>
+        <div class="chip" data-value="Tax Due Diligence">Tax Due Diligence</div>
+        <div class="chip" data-value="General Tax Advisory">General Tax Advisory</div>
+        <div class="chip" data-value="Business Setup Consultancy">Business Setup Consultancy</div>
+        <div class="chip" data-value="iTax Filing Support">iTax Filing Support</div>
+        <div class="chip" data-value="Other / Not Sure">Other / Not Sure</div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="fname">First Name <span style="color:var(--gold)">*</span></label>
+        <input type="text" id="fname" class="form-input" placeholder="Jane" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="lname">Last Name <span style="color:var(--gold)">*</span></label>
+        <input type="text" id="lname" class="form-input" placeholder="Wanjiku" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="company">Company / Business Name</label>
+      <input type="text" id="company" class="form-input" placeholder="Your Business Ltd." />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="phone">Phone Number <span style="color:var(--gold)">*</span></label>
+        <input type="tel" id="phone" class="form-input" placeholder="+254 7XX XXX XXX" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input type="email" id="email" class="form-input" placeholder="jane@yourbusiness.co.ke" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="how">How did you hear about us?</label>
+      <select id="how" class="form-select">
+        <option value="" disabled selected>Select an option</option>
+        <option>Referral from a colleague or friend</option>
+        <option>Google / Online Search</option>
+        <option>Social Media</option>
+        <option>Direct contact from advisor</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="message">Your Message <span style="color:var(--gold)">*</span></label>
+      <textarea id="message" class="form-textarea" placeholder="Tell us briefly about your business and what you need help with..."></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitForm()" id="submitBtn">Send Message →</button>
+
+    <div class="success-message" id="successMsg">
+      <div class="success-icon">✅</div>
+      <div>
+        <div class="success-title">Message Sent Successfully!</div>
+        <div class="success-desc">Thank you for reaching out to Kijab Limited. Our team will review your enquiry and get back to you within 24 hours. For urgent matters, please call us directly.</div>
+      </div>
+    </div>
+
+    <div class="error-message" id="errorMsg">
+      Please fill in all required fields and select at least one service before submitting.
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">KL</div>
+        <span class="nav-logo-text">Kijab <span>Limited</span></span>
+      </a>
+      <p>Professional tax compliance and advisory services for Kenyan businesses.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="vat-wht.html">VAT & WHT Compliance</a>
+      <a href="due-diligence.html">Tax Due Diligence</a>
+      <a href="advisory.html">General Tax Advisory</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p style="margin-top:0px;">Lucas Kitenge</p>
+      <a href="tel:+254719174417">+254 719 174 417</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Kijab Limited. All rights reserved.</p>
+    <p>Nairobi, Kenya</p>
+  </div>
+</footer>
+
+<script>
+  // Chip selection
+  const chips = document.querySelectorAll('.chip');
+  const selectedServices = new Set();
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const val = chip.dataset.value;
+      if (selectedServices.has(val)) {
+        selectedServices.delete(val);
+        chip.classList.remove('selected');
+      } else {
+        selectedServices.add(val);
+        chip.classList.add('selected');
+      }
+    });
+  });
+
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const company = document.getElementById('company').value.trim();
+    const how = document.getElementById('how').value;
+
+    const errorMsg = document.getElementById('errorMsg');
+    const successMsg = document.getElementById('successMsg');
+
+    errorMsg.classList.remove('show');
+
+    if (!fname || !lname || !phone || !message || selectedServices.size === 0) {
+      errorMsg.classList.add('show');
+      errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    // Build mailto link
+    const services = [...selectedServices].join(', ');
+    const subject = encodeURIComponent(`Kijab Limited Enquiry – ${services} – ${fname} ${lname}`);
+    const body = encodeURIComponent(
+      `New enquiry from Kijab Limited website\n\n` +
+      `Name: ${fname} ${lname}\n` +
+      `Company: ${company || 'Not provided'}\n` +
+      `Phone: ${phone}\n` +
+      `Email: ${email || 'Not provided'}\n` +
+      `How they heard about us: ${how || 'Not provided'}\n\n` +
+      `Services Needed:\n${services}\n\n` +
+      `Message:\n${message}`
+    );
+
+    const mailtoLink = `mailto:lucask246@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = mailtoLink;
+
+    setTimeout(() => {
+      btn.disabled = false;
+      btn.textContent = 'Send Message →';
+      successMsg.classList.add('show');
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Reset form
+      document.getElementById('fname').value = '';
+      document.getElementById('lname').value = '';
+      document.getElementById('company').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('how').value = '';
+      document.getElementById('message').value = '';
+      selectedServices.clear();
+      chips.forEach(c => c.classList.remove('selected'));
+    }, 1000);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VAT & WHT Compliance | Kijab Limited</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0A1628; --navy-mid: #122040;
+      --gold: #C8962A; --gold-light: #E8B84B;
+      --cream: #F8F5EF; --white: #FFFFFF;
+      --gray: #6B7280; --light-gray: #F3F4F6;
+      --border: rgba(200,150,42,0.2);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 72px;
+      background: var(--navy); border-bottom: 2px solid var(--gold);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-mark {
+      width: 40px; height: 40px; background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; color: var(--navy);
+      clip-path: polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);
+    }
+    .nav-logo-text { color: var(--white); font-weight: 800; font-size: 17px; }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+      transition: color 0.2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy);
+      padding: 10px 22px; font-size: 12px; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding: 140px 5% 80px;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(200,150,42,0.1) 0%, transparent 60%);
+    }
+    .page-hero-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(200,150,42,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(200,150,42,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .breadcrumb {
+      position: relative; z-index: 2;
+      font-size: 12px; color: rgba(255,255,255,0.4);
+      margin-bottom: 20px; font-weight: 600; letter-spacing: 0.5px;
+    }
+    .breadcrumb a { color: var(--gold); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .page-hero-label {
+      position: relative; z-index: 2;
+      font-size: 11px; font-weight: 800; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+    }
+    .page-hero h1 {
+      position: relative; z-index: 2;
+      font-size: clamp(32px, 5vw, 60px); font-weight: 900;
+      color: var(--white); line-height: 1.08; letter-spacing: -1px;
+      max-width: 700px;
+    }
+    .page-hero h1 span { color: var(--gold); }
+    .page-hero p {
+      position: relative; z-index: 2;
+      font-size: 16px; color: rgba(255,255,255,0.6);
+      max-width: 560px; margin-top: 20px; line-height: 1.75; font-weight: 400;
+    }
+
+    /* INTRO STRIP */
+    .intro-strip {
+      background: var(--gold);
+      padding: 32px 5%;
+      display: flex; gap: 48px; flex-wrap: wrap;
+    }
+    .intro-item { display: flex; align-items: center; gap: 12px; }
+    .intro-item span { font-size: 20px; }
+    .intro-item p { font-size: 13px; font-weight: 700; color: var(--navy); }
+
+    /* SERVICES DETAIL */
+    .services-detail { padding: 100px 5%; }
+    .section-label { font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .section-title { font-size: clamp(28px, 4vw, 44px); font-weight: 900; color: var(--navy); line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.5px; }
+    .section-sub { font-size: 15px; color: var(--gray); max-width: 600px; line-height: 1.75; margin-bottom: 60px; font-weight: 400; }
+
+    .detail-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+    .detail-card {
+      background: var(--white); padding: 44px 40px;
+      border-left: 4px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .detail-card:hover { border-color: var(--gold); box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+    .dc-icon { font-size: 32px; margin-bottom: 20px; display: block; }
+    .dc-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .dc-desc { font-size: 14px; color: var(--gray); line-height: 1.75; font-weight: 400; }
+
+    /* PROCESS */
+    .process-section {
+      background: var(--navy); padding: 100px 5%;
+    }
+    .process-section .section-title { color: var(--white); }
+    .process-section .section-sub { color: rgba(255,255,255,0.55); }
+
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2px; margin-top: 60px;
+    }
+    .step {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+      padding: 40px 32px; position: relative;
+      transition: background 0.2s;
+    }
+    .step:hover { background: rgba(200,150,42,0.07); border-color: var(--border); }
+    .step-num {
+      font-size: 52px; font-weight: 900; color: rgba(200,150,42,0.15);
+      line-height: 1; margin-bottom: 20px;
+    }
+    .step-title { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .step-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 400; }
+
+    /* CTA */
+    .cta-strip {
+      background: var(--gold); padding: 64px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .cta-strip h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 900; color: var(--navy); letter-spacing: -0.5px; }
+    .cta-strip p { color: rgba(10,22,40,0.7); margin-top: 6px; font-size: 15px; }
+    .btn-dark {
+      background: var(--navy); color: var(--white);
+      padding: 16px 36px; font-size: 13px; font-weight: 800;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      text-decoration: none; transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-dark:hover { background: var(--navy-mid); transform: translateY(-2px); }
+
+    footer {
+      background: var(--navy); border-top: 2px solid var(--gold);
+      padding: 60px 5% 32px;
+    }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+    .footer-brand p { color: rgba(255,255,255,0.5); font-size: 13px; line-height: 1.8; margin-top: 16px; font-weight: 400; }
+    .footer-col h4 { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .footer-col a, .footer-col p { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13px; margin-bottom: 10px; font-weight: 400; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 12px; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media(max-width:900px){
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media(max-width:600px){
+      .process-steps { grid-template-columns: 1fr; }
+      .cta-strip { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">KL</div>
+    <span class="nav-logo-text">Kijab <span>Limited</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="vat-wht.html" class="active">VAT & WHT</a></li>
+    <li><a href="due-diligence.html">Due Diligence</a></li>
+    <li><a href="advisory.html">Tax Advisory</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="breadcrumb"><a href="index.html">Home</a> / VAT & WHT Compliance</div>
+  <div class="page-hero-label">Monthly Compliance</div>
+  <h1>VAT & WHT <span>Compliance</span><br>Services</h1>
+  <p>Comprehensive monthly tax compliance management — from invoice issuance to return filing — ensuring your business stays on the right side of the KRA, every single month.</p>
+</section>
+
+<div class="intro-strip">
+  <div class="intro-item"><span>✓</span><p>Monthly VAT Returns</p></div>
+  <div class="intro-item"><span>✓</span><p>Withholding Tax Filing</p></div>
+  <div class="intro-item"><span>✓</span><p>eTIMS/ESD Management</p></div>
+  <div class="intro-item"><span>✓</span><p>PRN Generation</p></div>
+  <div class="intro-item"><span>✓</span><p>Payment Facilitation</p></div>
+</div>
+
+<section class="services-detail">
+  <div class="fade-in">
+    <div class="section-label">Service Breakdown</div>
+    <h2 class="section-title">Everything Covered,<br>Nothing Missed</h2>
+    <p class="section-sub">Our monthly VAT and WHT compliance package is designed to remove the compliance burden entirely from your plate. Here's exactly what we handle:</p>
+  </div>
+
+  <div class="detail-grid fade-in">
+    <div class="detail-card">
+      <span class="dc-icon">🧾</span>
+      <div class="dc-title">Issuance of Tax Invoices</div>
+      <div class="dc-desc">We assist in the proper issuance of compliant tax invoices, ensuring every document meets KRA formatting and regulatory requirements. This protects your input VAT claims and avoids disputes during audits.</div>
+    </div>
+    <div class="detail-card">
+      <span class="dc-icon">🖥️</span>
+      <div class="dc-title">ESD / eTIMS Machine Management</div>
+      <div class="dc-desc">Full management of your Electronic Tax Register (ESD) and eTIMS system to ensure all transactions are correctly captured and transmitted to KRA in real-time, keeping your invoicing process fully compliant and streamlined.</div>
+    </div>
+    <div class="detail-card">
+      <span class="dc-icon">📋</span>
+      <div class="dc-title">VAT & WHT Schedule Preparation and Review</div>
+      <div class="dc-desc">Meticulous preparation and expert review of your monthly VAT and Withholding Tax schedules. We verify every figure, reconcile input and output tax, and ensure your schedules are accurate before any submission.</div>
+    </div>
+    <div class="detail-card">
+      <span class="dc-icon">💰</span>
+      <div class="dc-title">VAT & WHT Payable Advice</div>
+      <div class="dc-desc">Receive clear, expert advice on the exact amounts payable for VAT and WHT each month — no surprises. We break down your liability in plain language and guide you on optimal payment timing to manage cash flow.</div>
+    </div>
+    <div class="detail-card">
+      <span class="dc-icon">📤</span>
+      <div class="dc-title">Filing of VAT & WHT Returns</div>
+      <div class="dc-desc">Timely and accurate filing of all monthly VAT and WHT returns on the iTax portal, well ahead of statutory deadlines. We manage the entire submission process so you never face late filing penalties.</div>
+    </div>
+    <div class="detail-card">
+      <span class="dc-icon">🔢</span>
+      <div class="dc-title">Payment Reference Number (PRN) Generation</div>
+      <div class="dc-desc">We generate the required Payment Reference Numbers for all tax dues through the KRA iTax system, enabling your team to make accurate and correctly allocated payments without errors or delays.</div>
+    </div>
+    <div class="detail-card" style="grid-column: 1 / -1;">
+      <span class="dc-icon">🏦</span>
+      <div class="dc-title">Facilitation of Tax Payments</div>
+      <div class="dc-desc">Beyond generating PRNs, we assist in the full facilitation of your VAT and WHT payments — coordinating with your finance team to ensure payments are processed correctly, on time, and fully reconciled against your returns. Our end-to-end approach means zero gaps between filing and payment.</div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section">
+  <div class="fade-in">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Our Monthly Compliance Process</h2>
+    <p class="section-sub">A clear, structured process every month — so you always know where your compliance stands.</p>
+  </div>
+  <div class="process-steps fade-in">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Data Collection</div>
+      <div class="step-desc">We gather all transaction data, invoices, and records from your team for the month under review.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Schedule Preparation</div>
+      <div class="step-desc">We prepare and reconcile your VAT and WHT schedules, verifying all figures for accuracy.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Review & Advisory</div>
+      <div class="step-desc">We review the liability and advise you on amounts payable before any submission is made.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Filing & Payment</div>
+      <div class="step-desc">Returns are filed on iTax, PRNs generated, and payments facilitated — all before the deadline.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div>
+    <h2>Start Your Monthly Compliance Today</h2>
+    <p>Let us handle your VAT & WHT — so you never miss a deadline again.</p>
+  </div>
+  <a href="contact.html" class="btn-dark">Get in Touch</a>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">KL</div>
+        <span class="nav-logo-text">Kijab <span>Limited</span></span>
+      </a>
+      <p>Professional tax compliance and advisory services for Kenyan businesses.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="vat-wht.html">VAT & WHT Compliance</a>
+      <a href="due-diligence.html">Tax Due Diligence</a>
+      <a href="advisory.html">General Tax Advisory</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p style="margin-top:0px;">Lucas Kitenge</p>
+      <a href="tel:+254719174417">+254 719 174 417</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Kijab Limited. All rights reserved.</p>
+    <p>Nairobi, Kenya</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

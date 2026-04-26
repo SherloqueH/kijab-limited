@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>General Tax Advisory | Kijab Limited</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0A1628; --navy-mid: #122040;
+      --gold: #C8962A; --gold-light: #E8B84B;
+      --cream: #F8F5EF; --white: #FFFFFF;
+      --gray: #6B7280; --light-gray: #F3F4F6;
+      --border: rgba(200,150,42,0.2);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 72px; background: var(--navy); border-bottom: 2px solid var(--gold); }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo-mark { width: 40px; height: 40px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: var(--navy); clip-path: polygon(0 0,100% 0,100% 75%,75% 100%,0 100%); }
+    .nav-logo-text { color: var(--white); font-weight: 800; font-size: 17px; }
+    .nav-logo-text span { color: var(--gold); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; transition: color 0.2s; position: relative; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-cta { background: var(--gold); color: var(--navy); padding: 10px 22px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--gold-light); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); }
+
+    .page-hero { padding: 140px 5% 80px; background: var(--navy); position: relative; overflow: hidden; }
+    .page-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(200,150,42,0.1) 0%, transparent 60%); }
+    .page-hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(200,150,42,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,150,42,0.04) 1px, transparent 1px); background-size: 60px 60px; }
+    .breadcrumb { position: relative; z-index: 2; font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 20px; font-weight: 600; }
+    .breadcrumb a { color: var(--gold); text-decoration: none; }
+    .page-hero-label { position: relative; z-index: 2; font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .page-hero h1 { position: relative; z-index: 2; font-size: clamp(32px, 5vw, 60px); font-weight: 900; color: var(--white); line-height: 1.08; letter-spacing: -1px; max-width: 700px; }
+    .page-hero h1 span { color: var(--gold); }
+    .page-hero p { position: relative; z-index: 2; font-size: 16px; color: rgba(255,255,255,0.6); max-width: 560px; margin-top: 20px; line-height: 1.75; font-weight: 400; }
+
+    .section-label { font-size: 11px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .section-title { font-size: clamp(28px, 4vw, 44px); font-weight: 900; color: var(--navy); line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.5px; }
+    .section-sub { font-size: 15px; color: var(--gray); max-width: 600px; line-height: 1.75; margin-bottom: 60px; font-weight: 400; }
+
+    /* ADVISORY PILLARS */
+    .pillars { padding: 100px 5%; background: var(--cream); }
+
+    .pillar-block {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 2px; margin-bottom: 2px;
+      background: var(--white);
+      transition: box-shadow 0.2s;
+    }
+    .pillar-block:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+    .pillar-num-col {
+      background: var(--navy);
+      padding: 56px 40px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .pillar-num { font-size: 72px; font-weight: 900; color: rgba(200,150,42,0.2); line-height: 1; }
+    .pillar-tag { font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+    .pillar-content { padding: 56px 48px; }
+    .pillar-title { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 16px; letter-spacing: -0.3px; }
+    .pillar-desc { font-size: 14px; color: var(--gray); line-height: 1.8; font-weight: 400; margin-bottom: 24px; }
+    .pillar-bullets { display: flex; flex-direction: column; gap: 10px; }
+    .pillar-bullet { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; color: var(--navy); font-weight: 500; }
+    .pillar-bullet::before { content: '▸'; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+    /* TEAM */
+    .team-section { background: var(--navy); padding: 100px 5%; }
+    .team-section .section-title { color: var(--white); }
+    .team-section .section-sub { color: rgba(255,255,255,0.55); }
+    .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .team-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+      padding: 52px 44px;
+      transition: all 0.2s;
+    }
+    .team-card:hover { background: rgba(200,150,42,0.07); border-color: var(--border); }
+    .team-avatar {
+      width: 64px; height: 64px;
+      background: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: var(--navy);
+      margin-bottom: 24px;
+      clip-path: polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);
+    }
+    .team-name { font-size: 20px; font-weight: 900; color: var(--white); margin-bottom: 6px; }
+    .team-role { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .team-contact { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .team-contact a { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+    .team-contact a:hover { color: var(--gold); }
+
+    /* FAQ / SCENARIOS */
+    .scenarios { padding: 100px 5%; background: var(--cream); }
+    .scenarios .section-title { margin-bottom: 48px; }
+    .scenario-list { display: flex; flex-direction: column; gap: 2px; }
+    .scenario {
+      background: var(--white); padding: 32px 40px;
+      display: flex; gap: 24px; align-items: flex-start;
+      border-left: 4px solid transparent; transition: border-color 0.2s;
+    }
+    .scenario:hover { border-color: var(--gold); }
+    .scenario-q { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .scenario-a { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 400; }
+    .scenario-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+
+    .cta-strip { background: var(--gold); padding: 64px 5%; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .cta-strip h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 900; color: var(--navy); letter-spacing: -0.5px; }
+    .cta-strip p { color: rgba(10,22,40,0.7); margin-top: 6px; font-size: 15px; }
+    .btn-dark { background: var(--navy); color: var(--white); padding: 16px 36px; font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: all 0.2s; white-space: nowrap; }
+    .btn-dark:hover { background: var(--navy-mid); transform: translateY(-2px); }
+
+    footer { background: var(--navy); border-top: 2px solid var(--gold); padding: 60px 5% 32px; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+    .footer-brand p { color: rgba(255,255,255,0.5); font-size: 13px; line-height: 1.8; margin-top: 16px; font-weight: 400; }
+    .footer-col h4 { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .footer-col a, .footer-col p { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13px; margin-bottom: 10px; font-weight: 400; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 12px; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media(max-width:900px){
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .pillar-block { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media(max-width:600px){
+      .cta-strip { flex-direction: column; text-align: center; }
+      .pillar-num-col { padding: 32px; }
+      .pillar-content { padding: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-mark">KL</div>
+    <span class="nav-logo-text">Kijab <span>Limited</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="vat-wht.html">VAT & WHT</a></li>
+    <li><a href="due-diligence.html">Due Diligence</a></li>
+    <li><a href="advisory.html" class="active">Tax Advisory</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get Started</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="breadcrumb"><a href="index.html">Home</a> / General Tax Advisory</div>
+  <div class="page-hero-label">Strategic Tax Guidance</div>
+  <h1>General Tax <span>Advisory</span><br>Services</h1>
+  <p>Expert, responsive, and strategic tax guidance for every stage of your business — from your very first question to complex ongoing advisory needs.</p>
+</section>
+
+<section class="pillars">
+  <div class="fade-in">
+    <div class="section-label">Our Advisory Pillars</div>
+    <h2 class="section-title">How We Advise Your Business</h2>
+    <p class="section-sub">Our General Tax Advisory service is built on three pillars — each designed to give your business the tax support it needs, when it needs it.</p>
+  </div>
+
+  <div class="fade-in">
+    <div class="pillar-block">
+      <div class="pillar-num-col">
+        <div class="pillar-num">01</div>
+        <div class="pillar-tag">Day-to-Day Support</div>
+      </div>
+      <div class="pillar-content">
+        <div class="pillar-title">Respond to Day-to-Day Queries</div>
+        <div class="pillar-desc">Running a business generates tax questions constantly — from how to treat a specific transaction to whether a supplier should attract withholding tax. We provide prompt, accurate, and practical responses to your daily tax queries, ensuring your team has the clarity it needs to operate confidently.</div>
+        <div class="pillar-bullets">
+          <div class="pillar-bullet">Prompt responses to all tax-related queries</div>
+          <div class="pillar-bullet">Advice tailored to your specific business circumstances</div>
+          <div class="pillar-bullet">Guidance on transaction-specific tax treatment</div>
+          <div class="pillar-bullet">Direct access to your dedicated Kijab advisors</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillar-block">
+      <div class="pillar-num-col">
+        <div class="pillar-num">02</div>
+        <div class="pillar-tag">Business Setup</div>
+      </div>
+      <div class="pillar-content">
+        <div class="pillar-title">Pre-Set-Up Consultancy</div>
+        <div class="pillar-desc">Starting a business — or restructuring an existing one — with a strong tax foundation can save you significant money and trouble down the line. Our pre-set-up consultancy examines your intended structure, sector, and operations to give you strategic tax advice before you commit to a direction. We help you build right from day one.</div>
+        <div class="pillar-bullets">
+          <div class="pillar-bullet">Business structure advice (sole trader, company, partnership)</div>
+          <div class="pillar-bullet">VAT registration threshold and timing guidance</div>
+          <div class="pillar-bullet">PAYE and payroll structure planning</div>
+          <div class="pillar-bullet">Sector-specific tax incentive identification</div>
+          <div class="pillar-bullet">Tax-efficient ownership and shareholding structures</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team-section">
+  <div class="fade-in">
+    <div class="section-label">Your Advisors</div>
+    <h2 class="section-title">Dedicated Tax Professionals</h2>
+    <p class="section-sub">When you work with Kijab Limited, you get direct access to your advisors — not a call centre, not a junior clerk. Real expertise, personally accessible.</p>
+  </div>
+  <div class="team-grid fade-in">
+    </section>
+
+<section class="scenarios">
+  <div class="fade-in">
+    <div class="section-label">Common Advisory Scenarios</div>
+    <h2 class="section-title">We Help With Questions Like These</h2>
+  </div>
+  <div class="scenario-list fade-in">
+    <div class="scenario">
+      <div class="scenario-icon">🏢</div>
+      <div>
+        <div class="scenario-q">I'm starting a new business — how should I structure it for tax efficiency?</div>
+        <div class="scenario-a">Our pre-set-up consultancy walks you through the tax implications of different legal structures, registration obligations, and the most advantageous approach for your specific sector and business model.</div>
+      </div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-icon">🤝</div>
+      <div>
+        <div class="scenario-q">Should I charge VAT on this particular transaction with a foreign client?</div>
+        <div class="scenario-a">We analyse the nature of the supply, the location of the parties, and the applicable VAT rules to give you a clear, defensible answer — so you invoice correctly and avoid future disputes.</div>
+      </div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-icon">💼</div>
+      <div>
+        <div class="scenario-q">We're paying a non-resident consultant — what withholding tax applies?</div>
+        <div class="scenario-a">We determine the applicable WHT rate based on the nature of the payment and any double taxation agreement in force between Kenya and the consultant's country of residence.</div>
+      </div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-icon">📈</div>
+      <div>
+        <div class="scenario-q">We're expanding and adding new employees — what are our PAYE obligations?</div>
+        <div class="scenario-a">We advise on PAYE registration, payroll structuring, applicable tax bands, allowable deductions, and employee benefits treatment to keep you compliant as you grow.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div>
+    <h2>Have a Tax Question? We Have the Answer.</h2>
+    <p>Reach out today and get expert advisory support from Kijab Limited.</p>
+  </div>
+  <a href="contact.html" class="btn-dark">Speak to an Advisor</a>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">KL</div>
+        <span class="nav-logo-text">Kijab <span>Limited</span></span>
+      </a>
+      <p>Professional tax compliance and advisory services for Kenyan businesses.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="vat-wht.html">VAT & WHT Compliance</a>
+      <a href="due-diligence.html">Tax Due Diligence</a>
+      <a href="advisory.html">General Tax Advisory</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p style="margin-top:0px;">Lucas Kitenge</p>
+      <a href="tel:+254719174417">+254 719 174 417</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Kijab Limited. All rights reserved.</p>
+    <p>Nairobi, Kenya</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
